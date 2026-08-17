@@ -9,9 +9,8 @@ RUN ./mvnw package -B
 # Single point where the version string is handled
 RUN cp target/*.jar application.jar
 
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-
-RUN jdeps --ignore-missing-deps -q \
+RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted && \
+jdeps --ignore-missing-deps -q \
         --recursive \
         --multi-release 26 \
         --print-module-deps \
