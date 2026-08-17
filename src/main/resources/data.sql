@@ -1,0 +1,1 @@
+INSERT INTO blogs (title, slug, `path`) VALUES("test 1", "test-1", "/some/path")

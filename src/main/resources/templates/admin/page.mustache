@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Next Bubble XYZ</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+      integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <main class="container">
+      <nav>
+        <ul>
+          <li><strong>Next Bubble</strong></li>
+        </ul>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li class="active"><a href="/admin"> Admin</a></li>
+        </ul>
+      </nav>
+      <section>
+        <h2>Admin Panel</h2>
+      </section>
+      <section>
+        <form
+          id="upload-blog-post"
+          hx-encoding="multipart/form-data"
+          hx-post="/admin/upload"
+        >
+          <input type="text" name="title" />
+          <input type="text" name="slug" />
+          <input type="file" name="file" />
+          <button id="upload-blog">Upload</button>
+          <progress id="progress" value="0" max="100"></progress>
+        </form>
+      </section>
+    </main>
+  </body>
+  <script>
+    htmx.on("form#upload-blog-post", "htmx:xhr:progress", function (evt) {
+      htmx
+        .find("#progress")
+        .setAttribute("value", (evt.detail.loaded / evt.detail.total) * 100);
+    });
+  </script>
+</html>
