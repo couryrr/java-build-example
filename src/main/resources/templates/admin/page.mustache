@@ -17,30 +17,21 @@
   </head>
   <body>
     <main class="container">
-      <nav>
-        <ul>
-          <li><strong>Next Bubble</strong></li>
-        </ul>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/projects">Projects</a></li>
-          <li class="active"><a href="/admin">Admin</a></li>
-        </ul>
-      </nav>
+      {{>partial/nav}}
       <section>
         <h2>Admin Panel</h2>
       </section>
       <section>
         <form
+          data-cy=blog-form
           id="upload-blog-post"
           hx-encoding="multipart/form-data"
           hx-post="/admin/upload"
         >
-          <input type="text" name="title" />
-          <input type="text" name="slug" />
-          <input type="file" name="file" />
-          <button id="upload-blog">Upload</button>
+          <input data-cy="blog-title" type="text" name="title" />
+          <input data-cy="blog-slug" type="text" name="slug" />
+          <input data-cy="blog-md-file" type="file" name="file" />
+          <button data-cy="blog-upload" id="upload-blog">Upload</button>
           <progress id="progress" value="0" max="100"></progress>
         </form>
       </section>

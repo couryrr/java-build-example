@@ -8,8 +8,8 @@
 		<version>4.1.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>github.couryrr</groupId>
-	<artifactId>build-example</artifactId>
+	<groupId>xyz.nextbubble</groupId>
+	<artifactId>blog</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

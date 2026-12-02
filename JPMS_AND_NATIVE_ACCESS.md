@@ -22,16 +22,16 @@ The standard workaround suggested by the warning—passing `--enable-native-acce
 To avoid granting native access globally to `ALL-UNNAMED`, an initial attempt was made to modularize the application using JPMS (`module-info.java`) and target native access to specific modules.
 
 ### The Friction with Spring Boot
-When domain classes were moved from the root package (`github.couryrr.build_example`) into domain packages (`domains.admin`, `domains.blog`, `domains.project`), the application failed at startup:
+When domain classes were moved from the root package (`xyz.build_example`) into domain packages (`domains.admin`, `domains.blog`, `domains.project`), the application failed at startup:
 
 ```text
 Caused by: java.lang.IllegalAccessException: class org.springframework.beans.BeanUtils (in module spring.beans) 
-cannot access class github.couryrr.build_example.domains.admin.AdminService (in module build_example) 
-because module build_example does not export github.couryrr.build_example.domains.admin to module spring.beans
+cannot access class xyz.build_example.domains.admin.AdminService (in module build_example) 
+because module build_example does not export xyz.build_example.domains.admin to module spring.beans
 ```
 
 ### Why this occurred:
-1. **JPMS encapsulation is non-hierarchical:** Opening or exporting `github.couryrr.build_example` does not grant access to subpackages like `github.couryrr.build_example.domains.admin`.
+1. **JPMS encapsulation is non-hierarchical:** Opening or exporting `xyz.build_example` does not grant access to subpackages like `xyz.build_example.domains.admin`.
 2. **Spring requires deep reflection:** Spring Boot dependency injection, bean instantiation, Jackson serialization, and template engines (Mustache) rely on reflective access at runtime. Every new domain package requires explicit `opens <pkg> to spring.core, spring.beans, ...` directives or `open module`.
 3. **It didn't solve the SQLite native access issue:** Even with application-level `module-info.java`, `sqlite-jdbc` remained packaged inside `BOOT-INF/lib` on the classpath, meaning SQLite was still running in the `ALL-UNNAMED` module.
 
